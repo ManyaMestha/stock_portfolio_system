@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="text-align: center; margin-bottom: 2rem;">
+    <h2>Portfolio Manager</h2>
+    <p style="color: var(--text-secondary)">Please sign in to continue</p>
+</div>
+
+<form method="post" action="/login">
+  <label style="color: var(--text-secondary); font-size: 0.9rem;">Email Address</label>
+  <input type="text" name="email" placeholder="example@email.com" required>
+  
+  <label style="color: var(--text-secondary); font-size: 0.9rem;">Password</label>
+  <input type="password" name="password" placeholder="••••••••" required>
+  
+  <button type="submit" style="width: 100%; margin-top: 1rem;">Login Securely</button>
+</form>
+{% endblock %}

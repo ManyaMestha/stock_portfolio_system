@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom: 0.5rem;">Sell Stock</h2>
+<p style="color: var(--text-secondary); margin-bottom: 2rem; margin-top: 0;">Enter the stock ID and quantity to sell.</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+    {% for category, message in messages %}
+      <li class="{{ category }}">{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form method="post">
+  <label style="color: var(--text-secondary); font-size: 0.9rem;">Stock ID</label>
+  <input type="number" name="stock_id" required>
+  
+  <label style="color: var(--text-secondary); font-size: 0.9rem;">Quantity</label>
+  <input type="number" name="quantity" required>
+  
+  <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+      <button type="submit" style="flex: 1;">Confirm Sale</button>
+      <a href="/dashboard" class="button button-danger" style="text-align: center; flex: 1; text-decoration: none; box-sizing: border-box;">Cancel</a>
+  </div>
+</form>
+{% endblock %}
